@@ -1,0 +1,11 @@
+n=2, nu=301/100, theta=9999/10000, A=3611759/3612000, kappa=180587950009029097/180600000000000000, C=90293975009029097/90290970000000000
+  eta=1/36117590, gap=1/12000000, t=1000000000000000000000000, F0=40000/9999, weight floor=10000000000000000000000000000000000000000000000000000; all displayed margins passed
+  w_i=2^(E*2^(i-1)), E=504000000000000000000000754; Tier 3 label fraction < eta
+n=3, nu=401/100, theta=9999/10000, A=32077593/32080000, kappa=80193982504009599/80200000000000000, C=4455221250445511/4455110000000000
+  eta=1/64155186, gap=1/16000000, t=1000000000000000000000000, F0=40000/9999, weight floor=10000000000000000000000000000000000000000000000000000; all displayed margins passed
+  w_i=2^(E*2^(i-1)), E=762000000000000000000001013; Tier 3 label fraction < eta
+bases=(3, 5), h=(40, 35, 1): v_2(form)=19, residue=524288 mod 1048576
+bases=(5, 7, 11), h=(-24, 29, 20, 1): v_2(form)=9, residue=512 mod 1024
+bases=(5, 7, 11), h=(-24, 29, 20, 1): v_3(form)=7, residue=2187 mod 6561
+36 exact polynomial coefficient identities over Q; each gives all torus Taylor coefficients after composition
+240 whole-tuple matrix entries agree exactly, including nonconstant mixed jets and both height normalizations

@@ -1,0 +1,26 @@
+n=2: N=301/100, s=1205/1806, theta=9999/10000, A=3611759/3612000, eta=1/36117590, gap g=1/12000000
+   which bound is active in kappa: C*theta;  kappa/A - 1 = 5.000e-11, 1 - C^n kappa = 1.625e-07, 1 - C*theta = 6.672e-05, 1 - C*A = 3.344e-05
+   Mar_1(m, K) with its recursion at t0=10^24: 6 conditions, all hold: True;  log(K (omega/v)^n theta^m) = -1.3862944 (bound -n log 2 = -1.3862944)
+   collision: log of [c eta^(1+1/n) (kappa/A)^t0 / (4(m+n))] = 4.9998336e+13  (needs > log(1+N) = 1.3888)
+   (11): log of the limit = 4.99983359895e+13 >= log of the stated bound = 4.99983359895e+13: True
+   1/v and K/omega errors (core and Theorem 3): log10 = -2.1714001e+13;  g/4 = 2.083e-08
+   1/w_min errors at w_min = 10^52: 1.3312e-32 < g/4;  smallest sufficient floor about 10^27.805;  log K = 6.6561673e+19
+   Theorem 3 label fraction: log of 2^n (m+n)^n (CA)^m = -6.6886854e+19  (needs < log eta = -17.4023)
+   separation: log2[theta^-m max(1,v)^n F] = 497645646596909982257976194.542;  floor 10^52 = 2^172.74
+   paper: e_sep = 504000000000000000000000754, exceeds the requirement: True
+n=3: N=401/100, s=2407/3208, theta=9999/10000, A=32077593/32080000, eta=1/64155186, gap g=1/16000000
+   which bound is active in kappa: C*theta;  kappa/A - 1 = 5.000e-11, 1 - C^n kappa = 1.206e-07, 1 - C*theta = 7.503e-05, 1 - C*A = 5.006e-05
+   Mar_2(m, K) with its recursion at t0=10^24: 9 conditions, all hold: True;  log(K (omega/v)^n theta^m) = -2.0794415 (bound -n log 2 = -2.0794415)
+   collision: log of [c eta^(1+1/n) (kappa/A)^t0 / (4(m+n))] = 4.9998751e+13  (needs > log(1+N) = 1.6114)
+   (11): log of the limit = 4.99987514636e+13 >= log of the stated bound = 4.99987514636e+13: True
+   1/v and K/omega errors (core and Theorem 3): log10 = -2.1714182e+13;  g/4 = 1.562e-08
+   1/w_min errors at w_min = 10^52: 1.4983e-32 < g/4;  smallest sufficient floor about 10^27.982;  log K = 7.491334e+19
+   Theorem 3 label fraction: log of 2^n (m+n)^n (CA)^m = -1.5018862e+20  (needs < log eta = -17.9768)
+   separation: log2[theta^-m max(1,v)^n F] = 751733132401855380818254952.708;  floor 10^52 = 2^172.74
+   paper: e_sep = 762000000000000000000001013, exceeds the requirement: True
+simplex limits, n=2, m=2, K=3, v=1, theta=1/2, w=(1,2), A=4/5:  limit of (1/H)(M/D_A)^(1/n) = 0.3125
+   H=   20: M=        4665  D_A=      81  (1/H)(M/D_A)^(1/2) = 0.37945   M/H^(m+n) = 0.029156 (limit 0.015625)
+   H=   80: M=      758310  D_A=    1089  (1/H)(M/D_A)^(1/2) = 0.32985   M/H^(m+n) = 0.018513 (limit 0.015625)
+   H=  320: M=   171107640  D_A=   16641  (1/H)(M/D_A)^(1/2) = 0.31688   M/H^(m+n) = 0.016318 (limit 0.015625)
+   H= 1280: M= 42403380960  D_A=  263169  (1/H)(M/D_A)^(1/2) = 0.31360   M/H^(m+n) = 0.015796 (limit 0.015625)
+degree ball: C(n+k, n) <= (k+1)^n for 1 <= n <= 8, 0 <= k < 60: ok

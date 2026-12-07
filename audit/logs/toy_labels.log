@@ -1,0 +1,9 @@
+== D (omega > v, q=5): n=2 m=2 K=2 omega=2 v=1 theta=1/3 w=['1', '4/3'] H=8; rows 130, cols 127, labels 990; T=[3, 4], Q=[2, 6]
+   tuples [(1, 10, 5), (2, 5, 15)], gcds [5, 5], bases ['3/2', '7/3']; Z = C*V entry by entry: ok
+   q=5: 36 nonsingular minors (sizes [8, 14, 20]); bound holds on all; bound positive on 36; largest bound 24; smallest slack 1; slack on positive-bound cases: [1, 2, 3, 4, 5, 7, 8, 9]
+== D2 (omega = 3v, q=5): n=2 m=2 K=2 omega=3 v=1 theta=1/3 w=['1', '4/3'] H=9; rows 182, cols 105, labels 800; T=[3, 4], Q=[2, 6]
+   tuples [(1, 10, 5), (2, 5, 15)], gcds [5, 5], bases ['3/2', '7/3']; Z = C*V entry by entry: ok
+   q=5: 36 nonsingular minors (sizes [8, 14, 20]); bound holds on all; bound positive on 36; largest bound 40; smallest slack 0; slack on positive-bound cases: [0, 1, 2, 3, 4, 5, 6, 7]
+== E (n=1, q=5): n=1 m=3 K=3 omega=2 v=1 theta=1/2 w=['1', '2', '2'] H=8; rows 96, cols 105, labels 825; T=[2, 4, 4], Q=[1, 6, 6]
+   tuples [(1, 5), (2, 15), (-3, 10)], gcds [5, 15, 10], bases ['3/2']; Z = C*V entry by entry: ok
+   q=5: 24 nonsingular minors (sizes [8, 14]); bound holds on all; bound positive on 24; largest bound 12; smallest slack 1; slack on positive-bound cases: [1, 2, 3, 4, 5, 8, 9, 10]

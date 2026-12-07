@@ -1,0 +1,14 @@
+== A-negative-control: n=2 m=2 K=2 omega=1 v=1 theta=1/2 w=['1', '2'] H=6
+   tuples=[(1, 6, 12), (-2, 3, 9)] pivots q=[12, 9] gcds g=[6, 3] heights B=[12, 9]; rows M=74, cols=130, max |lambda|=5
+   truncation T=[1, 2] (paper's choice [8, 16], minimal admissible [2, 4]), lcm factors Q=[1, 1]
+   (a) integral chart (2) = q-scaled source chart, real chart = B-scaled integral chart: all entries agree
+   (b) truncated chart = S' * full chart: FAILS; S' unitriangular, 272 off-diagonal entries, 446 needed jets outside the packet
+   (c) cleared truncated chart has integer entries
+   rank of the source matrix mod 2^31-1: 74 of 74 rows
+   (d) full-row minor on 74 pivot columns: Delta != 0; Delta_sc = Delta*prod q_i^u_i and = prod B_i^u_i * Delta_nr: ok; u=[0, 25]
+       truncated minor == full-log minor: False;  Z = prod D(xi) prod Q_i^u_i Delta_sc is an integer: False
+       u_i >= 0; sum w_i u_i = 50 <= MH(1-wbar) = 400: True
+       v_2(Z) = 56 >= v_2(Delta_sc) = -65: True   (p divides pivots: [12])
+       v_3(Z) = 111 >= v_3(Delta_sc) = -33: True   (p divides pivots: [12, 9])
+       4 random full-row column selections: truncated == full-log on 0 of 4
+   (e) Delta_sc = Delta prod q^u = prod B^u Delta_nr and Z = clearing * Delta_tr on 6 random square submatrices

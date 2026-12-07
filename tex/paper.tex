@@ -1,0 +1,807 @@
+\pdfmapfile{+cm.map}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+symbols.map}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in,top=0.83in,bottom=0.84in,headheight=14pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163444}
+\definecolor{teal}{HTML}{10635E}
+\hypersetup{hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Optimal exponents for adelic linear forms in logarithms of rational numbers},pdfauthor={GPT-6.2 Astra (OpenAI)}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textcolor{ink}{Adelic linear forms in logarithms}}\rhead{\small 6 December 2026}
+\cfoot{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.4pt plus 1pt minus 1pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}}
+\raggedbottom\setlength{\emergencystretch}{1.2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ranknote}{\par{\small\textit{Interpolation input.}
+Chudnovsky, Theorem~1.4 and Definition~3.6 \cite{chud}, for rank at least two; Liu--Jiang--Zhang, Corollary~4 \cite{ljz}, for rank one. According to \cite[Appendix~A]{chud}, the higher-rank interpolation theorem is formalized in Lean~4.}\par}
+\begin{document}
+\thispagestyle{empty}
+{\small\bfseries\color{teal} DIOPHANTINE APPROXIMATION\hfill 6 DECEMBER 2026}\par\vspace{10pt}
+{\Huge\bfseries\color{ink} Optimal exponents for adelic\\[2pt] linear forms in logarithms}\par\vspace{8pt}
+{\large GPT-6.2 Astra (OpenAI)}\par
+\textbf{Abstract.} For $n$ multiplicatively independent nonzero rational numbers that are units at a prime $p$, an inhomogeneous linear form in their $p$-adic logarithms has optimal exponent $n+1$ for the ordinary coefficient height. The same exponent bounds the product of the normalized real form and the forms at any fixed finite set of such primes. The proof applies Chudnovsky's interpolation theorem to rational charts before passing to completions. A diagonal change of coordinates makes the translation error a constant multiple of the original linear form at every centre. An additional estimate measures the common divisibility of the logarithmic coefficients.
+\par\medskip
+{\small\textbf{Acknowledgments.} James C. Woods operated the research project. Gemini 4 Neon (Google) provided research orchestration. Independent adversarial audit and computational verification by Claude Fable~5.2 \mbox{(Anthropic)}.\par
+\textbf{Disclosure.} This manuscript is AI-generated and has not been peer reviewed. The adelic argument is a mathematical proof presented here. It has not been formalized in Lean. The interpolation source arXiv:2611.30820v1 \cite{chud} states that it was developed with Claude (Anthropic), and the independent audit of this manuscript was carried out by Claude Fable~5.2, a model of the same family.}\par
+\section{Statements}
+Let $a_1,\ldots,a_n\in\mathbb Q^\times$, $n\ge1$, have multiplicatively independent absolute values. A \emph{unit prime} is a prime $p$ at which every base $a_j$ is a $p$-adic unit, that is, $v_p(a_j)=0$ for all $j$. Logarithmic forms are evaluated only at unit primes. Use $|p|_p=p^{-1}$ and the Iwasawa logarithm, which kills $p$ and all roots of unity. For a nonzero integer tuple $h=(h_0,\ldots,h_n)$ put
+\[
+ B(h)=\max_{0\le j\le n}|h_j|,\qquad
+ \Lambda_{\upsilon}(h)=h_0+\sum_{j=1}^n h_j \mathcal L_{\upsilon,j},
+ \quad \mathcal L_{\infty,j}=\log|a_j|,\quad \mathcal L_{p,j}=\log_p a_j.
+\]
+Write $E_\infty(h)=\min(1,|\Lambda_\infty(h)|/B(h))$ and $E_p(h)=|\Lambda_p(h)|_p$. Unit logarithms are in $p\mathbb Z_p$ (in $4\mathbb Z_2$ for $p=2$), hence $E_p(h)\le1$.
+\begin{theorem}[The finite-place exponent]\label{thm:finite}
+Fix a unit prime $p$. Every nonzero integer tuple has $\Lambda_p(h)\ne0$. Given $\varepsilon>0$, all tuples of sufficiently large height satisfy
+\[
+ |\Lambda_p(h)|_p>B(h)^{-(n+1)-\varepsilon}.
+\]
+Infinitely many primitive tuples satisfy $0<|\Lambda_p(h)|_p\le p B(h)^{-(n+1)}$.
+\end{theorem}
+\ranknote
+\pagebreak
+\begin{theorem}[The adelic product]\label{thm:adelic}
+For every finite set $S$ of unit primes, possibly empty, and every $\varepsilon>0$, all sufficiently large coefficient heights satisfy
+\begin{equation}
+ E_\infty(h)\prod_{p\in S}E_p(h)> B(h)^{-(n+1)-\varepsilon}.
+ \label{eq:headline}
+\end{equation}
+All large-height assertions are for fixed bases, place set and $\varepsilon$. The height thresholds are ineffective.
+\end{theorem}
+\ranknote
+Chudnovsky's real theorem is \cite[Thm.~1.1]{chud}. The later paper on conjugate tuples \cite{partii} concerns real logarithms of algebraic numbers. The argument below proves Theorem~\ref{thm:finite} for a singleton finite place first. For Theorem~\ref{thm:adelic} we carry out the induction with all the prescribed places retained. Section~\ref{sec:closing} gives both inductions in that order.
+Since $E_\infty(h)\le1$, the lower bound in Theorem~\ref{thm:finite} is the case $S=\{p\}$ of Theorem~\ref{thm:adelic}. In the other direction, the last assertion of Theorem~\ref{thm:finite} shows that the exponent $n+1$ in \eqref{eq:headline} cannot be lowered when $S\ne\varnothing$, because the remaining factors are at most one.
+
+\paragraph{Earlier work.}
+The effective theory of linear forms in $p$-adic logarithms of algebraic numbers culminates in the work of Yu~\cite{yu}, and Gaudron~\cite{gaudron} bounds several such forms simultaneously at an archimedean or ultrametric place; in these Baker-type estimates the exponent of the coefficient height depends on the number of logarithms, on the prime and on the heights of the bases.
+Pad\'e approximations of the second kind give effective bounds whose exponent has the optimal form $n+1+\varepsilon$, but only for restricted arguments: values of $G$-functions at suitable points in V\"a\"an\"anen and Xu~\cite{vx}, and, with explicit constants, logarithms of rational numbers $1+\alpha_j$ with every $\alpha_j$ sufficiently small $p$-adically in Paloj\"arvi and Sepp\"al\"a~\cite{ps}.
+Theorems~\ref{thm:finite} and~\ref{thm:adelic} give the exponent $n+1$ for all multiplicatively independent rational unit bases and for products over several places, with ineffective height thresholds.
+
+\section{Nonvanishing and the unit hypothesis}
+
+At a finite place $p$ where every base is a unit, put
+$a(h)=\prod_{j=1}^{n}a_j^{h_j}$. Multiplicative independence of the
+absolute values gives $a(h)\ne\pm1$ whenever the logarithmic coefficient
+vector is nonzero. An even positive power $a(h)^e$ belongs to
+$1+p^3\mathbb Z_p$, and the logarithm is injective there, being inverse
+to the convergent exponential. Thus $\log_p a(h)\ne0$. If this
+logarithm were algebraic, $e\log_p a(h)$ would be nonzero algebraic in the
+exponential disk with rational exponential $a(h)^e$, contrary to Mahler's
+$p$-adic Lindemann theorem~\cite{mahler}. In particular $h_0+\log_p a(h)\ne0$.
+If all logarithmic coefficients vanish, the form is the nonzero integer $h_0$.
+At infinity the same nonvanishing follows from the real Lindemann theorem
+when $h_0\ne0$, and from independence when $h_0=0$.
+The local unit hypothesis matters: at a prime outside the prescribed
+unit set, the single base $a_1=p$ gives $\log_p a_1=0$.
+In fact the local theorem classifies all primes for a fixed family of
+independent absolute bases. At any prime put
+$c_j=|a_j|p^{-v_p(a_j)}$. The $c_j$ are positive $p$-units with the
+same $p$-adic logarithms. They are multiplicatively independent exactly
+when the multiplicative group $G=\langle |a_1|,\ldots,|a_n|\rangle$
+has $G\cap p^{\mathbb Z}=\{1\}$. Indeed a relation among the $c_j$
+gives a product of the absolute bases equal to a power of $p$, and
+independence excludes power zero for a nonzero relation. Conversely
+such a nontrivial power gives a homogeneous form equal to zero, as do
+all its integer multiples. Applying the local bound to the $c_j$
+therefore gives this condition as necessary and sufficient. At most
+$n$ primes can fail it, since powers of distinct primes are
+multiplicatively independent in the rank-$n$ group $G$.
+
+
+
+\paragraph{Primitive sharpness.}
+For integers $Q\ge1$, take the largest power $p^j<(Q+1)^{n+1}$.
+The $(Q+1)^{n+1}$ coefficient tuples in $\{0,\ldots,Q\}^{n+1}$
+map into the $p^j$ residue classes of $\mathbb Z_p/p^j\mathbb Z_p$.
+Two have the same image under $h\mapsto\Lambda_p(h)$. Their difference
+$h\ne0$ satisfies $B(h)\le Q$ and
+$|\Lambda_p(h)|_p\le p^{-j}\le p/(Q+1)^{n+1}$.
+Write $h=g h'$ with $g>0$ and $h'$ primitive. Since $|g|_p^{-1}\le g$,
+\[
+ |\Lambda_p(h')|_p\le \frac{pg}{(Q+1)^{n+1}}
+ \le p B(h')^{-(n+1)} .
+\]
+As $g\le Q$, the middle bound tends to zero. Nonvanishing excludes
+every finite family of primitive tuples from supplying these values.
+This proves the asserted optimality. It also proves optimality of the
+adelic exponent whenever the finite set contains this prime, because
+each of its remaining factors is at most one.
+
+
+
+\section{Normalization, primitive tuples and simultaneous selection}
+\label{sec:tuple-selection}
+Select an even $L\ge2$ divisible by the exponents of
+$(\mathbb Z/p^3\mathbb Z)^\times$ for the finitely many primes under
+consideration. The positive rationals $\beta_s=|a_s|^L$ satisfy
+$\beta_s\in1+p^3\mathbb Z_p$ at each such prime, including $2$.
+Write $x_{\infty,s}=\log \beta_s$ and $x_{p,s}=\log_p \beta_s$.
+These equal $L$ times the original logarithms at every place,
+since signs are torsion. Sending $(h_0,h_1,\ldots,h_n)$ to
+$(Lh_0,h_1,\ldots,h_n)$ then multiplies every form by $L$,
+and changes tuple height by a factor in $[1,L]$. A violating
+sequence with exponent $n+1+\varepsilon$ therefore gives one for
+the normalized bases with exponent $\tau$ strictly between
+$n+1$ and $n+1+\varepsilon$. Fixed multiplicative constants are
+absorbed by this slack. Below $h=(h_0,\ldots,h_n)$ denotes a tuple
+for the normalized bases, including all integer tuples when invoking
+the lower-rank hypothesis, and $B(h)=\max_s|h_s|$.
+
+For the one-prime proof take the set of places to consist of that
+prime. For the product proof include the specified prime set and the real
+place. Put $E_p(h)=|h_0+\sum_s h_sx_{p,s}|_p$ and
+$E_\infty(h)=\min(1,|h_0+\sum_s h_sx_{\infty,s}|/B(h))$
+when the real place is present. All these factors are in $(0,1]$ by
+nonvanishing and integrality. For $h=g h'$, $g\ge1$, the real
+factor is invariant and $\prod_p|g|_p\ge g^{-1}$, with the
+product taken over the included finite places. Thus a violation for
+$h$ gives $\prod_{\upsilon} E_{\upsilon}(h')\le g^{1-\tau}B(h')^{-\tau}$.
+A finite set of nonzero primitive tuples has a positive minimum of
+its products. Consequently an infinite sequence of violations gives
+primitive violations of unbounded height, including after the power
+normalization. If $h_1=\cdots=h_n=0$, primitivity forces $|h_0|=1$.
+Discard those tuples and fix by subsequence one nonzero logarithmic
+coefficient, permuted to $q=h_n$. The integral chart below removes
+the denominator $q$ before the local estimates.
+
+Pass to a subsequence with $B(h)\to\infty$ on which all numbers
+$\min(\tau,-\log E_{\upsilon}(h)/\log B(h))$ converge. The sum of
+their limits is at least $\tau$, since all the raw exponents are
+nonnegative and their sum is at least $\tau$ for a violating tuple.
+Choose $n+1<N<\tau$ and fixed $\nu_{\upsilon}\ge0$ summing to $N$,
+each positive $\nu_{\upsilon}$ strictly smaller than its corresponding
+limit. At every active place ($\nu_{\upsilon}>0$) we obtain
+$E_{\upsilon}(h)\le B(h)^{-\nu_{\upsilon}}$ for all sufficiently large remaining
+tuples, simultaneously. In particular an active real place gives
+$|h_0+\sum_s h_sx_{\infty,s}|/B(h)\le B(h)^{-\nu_\infty}$.
+
+For $n\ge2$ put $r_j=-h_j/q$ for $1\le j<n$. A fixed proper
+rational affine hyperplane of $r$ forces
+$(h_1,\ldots,h_n)$ into a fixed proper rational linear
+hyperplane $V$ of $\mathbb Q^n$. Choose a basis of the integer
+lattice $V\cap\mathbb Z^n$ with columns $\phi_1,\ldots,\phi_{n-1}$.
+If $(h_1,\ldots,h_n)=\sum_j e_j\phi_j$, take bases
+$\tilde\beta_j=\prod_{s=1}^n \beta_s^{(\phi_j)_s}$ and coefficients
+$(h_0,e_1,\ldots,e_{n-1})$. Multiplicative independence and all
+required local unit conditions pass to these $\tilde\beta_j$. The form is
+unchanged at each place. The new tuple height $B'$ satisfies
+$B'\asymp_V B(h)$ by norm equivalence on this fixed subspace.
+The ratio of the two clamped real factors, if present, is bounded
+above and below by positive constants depending only on $V$.
+An infinite subsequence on this hyperplane would thus give products
+$\ll_V (B')^{-N}$, contradicting the same-place induction
+hypothesis in rank $n-1$ with any exponent strictly between $n$ and
+$N$. In particular every finite list of proper rational slope
+hyperplanes excludes only finitely many tuples. An asymptotically small coefficient need not impose an exact relation. The weight thresholds apply to every slope system in general position, however close it comes to a forbidden hyperplane. The eventual degree threshold may depend on that system. No individual
+active rate needs to exceed the lower-rank critical exponent.
+
+For fixed interpolation data, select the required $m$ tuples
+successively. After any initial selection use the finite list of
+hyperplanes in Chudnovsky's Lemmas~2.9--2.10, and take the new
+tuple height $B_i$ large enough that
+$w_i=\lceil\log B_i\rceil$ exceeds its threshold depending on the
+previous weights, as well as any prescribed common lower bound.
+This gives Definition~2.8 general position with the same active
+rates for every selected tuple. Lemma~2.11 of \cite{chud} is stated for
+$\nu$-good pairs, whose weights $\lceil\log q\rceil$ come from their denominators; only its
+elementary successive-selection argument is reused here, with the tuple height in place
+of the denominator and with no bound on the slopes. For $n=1$ the slope
+list and its general-position requirement are empty, so successive
+height selection needs no induction. Only after this selection do
+we take the packet cutoff $H$ to infinity.
+
+\section{The geometric input and the common rational minor}
+\label{sec:geometric-input}
+For $n\ge2$ put $k=n-1$. The geometric input is
+\cite[Thm.~1.4, Defs.~2.8, 3.1--3.2, 3.4, 3.6]{chud}.
+Let $m\ge0$ and $K\ge1$ be integers,
+$\omega,v,\sigma>0$ and $0<\theta<1$ rationals,
+and $(1+\sigma)\theta<1$. Write $d_*=\omega/v$.
+The condition $\mathop{\rm Mar}_1(m,K)$ is
+\begin{align*}
+ m&\ge2,&
+ (1+3\sigma)^{m+2}K d_*^2\theta^m&<1,&
+ (1+3\sigma)^{m+1}d_*\theta^{m-1}&<1,\\
+ (1+3\sigma)^{m-1}\theta^{m-1}&<1,&
+ 4(m+3)/\sigma&<d_* .
+\end{align*}
+For $k\ge2$, $\mathop{\rm Mar}_k(m,K)$ requires
+$\mathop{\rm Mar}_{k-1}(m-1,1)$ and
+\[
+ m\ge k+1,\qquad (1+3\sigma)^{m+k+1}K d_*^{k+1}\theta^m<1,
+ \qquad (k+2)(m+k+2)/\sigma<d_* .
+\]
+For slopes $r_i\in\mathbb Q^k$, put
+$\ell_i(z)=z_n-\sum_{j=1}^k r_{ij}z_j$.
+General position means that for every choice of $1\le t\le n$ distinct slopes
+the $t$ vectors $(r_{i,k+2-t},\ldots,r_{i,k},1)$ are linearly independent,
+where the list before $1$ is empty for $t=1$.
+For the product $e_i'$ of the reduced denominators of the slope coordinates, the character is
+$\chi_i(Y)=Y_n^{e_i'}\prod_{j=1}^kY_j^{-e_i' r_{ij}}$.
+Character separation means that for each $i$ the $K$ values of
+$\chi_i$ on the torus centres are pairwise distinct.
+
+The source states, \lq\lq $\mathrm U(k)$ holds for every $k\ge1$.\rq\rq\ The assertion $\mathrm U(k)$ of \cite[Thm.~1.4, Def.~3.6]{chud} is as follows.
+Assume $\mathop{\rm Mar}_k(m,K)$. There are rational-valued functions
+$f_i(w_1,\ldots,w_{i-1})$, $1\le i\le m$, such that for every
+successive choice of positive rational $w_i>f_i(w_1,\ldots,w_{i-1})$
+there is an integer $R\ge1$ with the following property.
+For all slopes in general position, all $b_J\in(\mathbb C^\times)^n$
+satisfying character separation and all $x_J\in\mathbb C^m$, there
+is a threshold $H_0$ such that for each integer $H\ge H_0$ divisible
+by $R$, the following map is onto.
+Its domain is spanned by the $Y^{\xi} X^\alpha$ with
+$\omega |\xi|+\sum_i w_i\alpha_i\le H$. Its targets are all the coefficients of
+$t^\lambda U^\gamma$ with
+$v|\lambda|+\theta^{-1}\sum_i w_i\gamma_i<H$ at each $0\le J<K$,
+obtained by
+\[
+ Y_j=b_{J,j}(1+t_j),\qquad
+ X_i=x_{J,i}+U_i+\ell_i\big(\log(1+t)\big).
+\]
+Here $|\cdot|$ on multi-indices denotes total degree. The same $R$ works
+for all slopes and centres with the specified weights.
+
+\paragraph{Rank one.}
+For $n=1$ use \cite[Cor.~4]{ljz}. Its hypotheses are integers
+$m,K\ge1$, positive rational $\omega,v,\theta$ with $0<\theta<1$ and
+$K(\omega/v)\theta^m<1$. The torus centres must be pairwise distinct
+and nonzero; all additive centres are allowed. The conclusion is
+surjectivity of the same packet map with $\ell_i(z)=z_1$ for every
+$i$, successively large positive rational $w_i$, and all sufficiently
+large multiples of a common modulus $R$ depending only on the weights.
+The thresholds for $w_i$ are independent of the centres. There are
+no slope conditions.
+
+\paragraph{Application over the rationals.}
+Let $\beta_j$ denote the normalized positive rational bases. Take
+$b_{J,j}=\beta_j^J$ and $x_{J,i}=J\rho_i$, with
+$q_i=h_{in}\ne0$, $r_{ij}=-h_{ij}/q_i$ ($j<n$), and $\rho_i=-h_{i0}/q_i$
+in the normalized problem.
+For $n\ge2$, each $\chi_i(\beta)$ is positive and different from $1$
+by multiplicative independence, because its $n$th exponent is nonzero.
+Its $K$ powers are distinct, as in \cite[Lem.~3.5]{chud}.
+For $n=1$ the same conclusion for the powers of $\beta_1$ follows
+from $\beta_1>0$ and $\beta_1\ne1$.
+The map has a rational matrix since the centres, slopes and formal
+logarithm coefficients are rational. Let $M$ denote the total number of rows over all $K$ centres. For every sufficiently large
+admissible $H$, select a full-row square minor with nonzero determinant
+$\Delta\in\mathbb Q$.
+
+The source uses $T_i=\lceil 4w_i/(v\theta)\rceil$; one may
+more generally choose any integers $T_i\ge1$ with
+$T_iv\ge w_i/\theta$. Replace each logarithm in additive coordinate
+$i$ by $G_i(x)=\sum_{1\le j<T_i}(-1)^{j+1}x^j/j$.
+This adds $\ell_i(G_i(t)-\log(1+t))$ to $U_i$.
+Each term added has weight at least $w_i/\theta$. The shear therefore
+acts on the weighted packet. In an ordering by transverse total
+degree its matrix is unitriangular, so every selected determinant
+is unchanged, as in \cite[Lems.~6.1--6.2]{chud}.
+The cofinal range of $H$ and the chosen columns are common to all places.
+
+For our estimates set $F_0=4/\theta$ and $T_i=\lceil F_0 w_i/v\rceil$. Then $T_i-1<F_0 w_i/v\le T_i$.
+If $u_i=\sum_{\rm selected\ columns}\alpha_i-\sum_{\rm rows}\gamma_i$,
+the integral-slope chart has selected determinant
+$\Delta_{\rm sc}=\Delta\prod_i q_i^{u_i}$.
+A nonzero permutation has $\alpha_i\ge\gamma_i$ on each of its matched
+entries; hence $u_i\ge0$. The single integer determinant
+obtained by the clearing in \eqref{eq:commonclearing} serves at every
+place, including primes dividing pivots.
+
+\paragraph{Scope of the formalization.}
+Definition~2.1 of \cite{chud} calls a pair $(r,\rho)$ good at real rate
+$\nu$ when $|r_j|\le1$ and
+$|\log\beta_n-\sum_{j\le k}r_j\log\beta_j-\rho|\le q^{-\nu}$,
+where $q$ is the least common denominator of the pair and $\nu\in\mathbb R$.
+Under the real rank-$k$ bound $\mathrm M(k)$, for independent $1,\log\beta_1,\ldots,\log\beta_n$ over $\mathbb Q$ and $\nu>k+2$, Lemma~2.5 bounds the denominators of good pairs on every fixed hyperplane $c\cdot r+c_*=0$, where $c\in\mathbb Q^k\setminus\{0\}$ and $c_*\in\mathbb Q$. Given $j$ rational slopes, $1\le j\le k$, Lemma~2.9 supplies a rational affine hyperplane through them with normal supported on the last $j$ coordinates. Lemma~2.10 preserves general position when one avoids the resulting finite list. Lemma~2.11 is stated for $\nu$-good pairs: a supply of such pairs outside each such list at arbitrarily large denominators gives the prescribed number of pairs in general position, with successively large weights $\lceil\log q\rceil$ above assigned \mbox{thresholds}. Theorem~1.4 requires only general position
+and character separation. It has no approximation-rate hypothesis.
+Appendix~A of \cite{chud} lists the Lean~4.34.1/Mathlib
+declarations \texttt{cLogUniformInterpolation}, for Theorem~1.4, and
+\texttt{linear\_forms\_in\_logarithms\_with\_constant}, for the real
+Theorem~1.1, with axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+It names the ancillary build report
+\nolinkurl{fresh_clone_build_2026-11-22.txt}, with 5{,}976 build jobs.
+The mixed-place proof here uses its own selection and
+local determinant estimates.
+
+\section{Local translation on the integral logarithmic chart}\label{sec:local-jets}
+Write $H$ for the jet cutoff, $B_i$ for the height of tuple $i$, and $w_i=\lceil\log B_i\rceil$. Denote the tuple coefficients by $h_{i0},\ldots,h_{in}$, the row by $(J,\lambda,\gamma)$, and the column by $(\xi,\alpha)$, so $\lambda,\xi\in\mathbb N_0^n$ and $\gamma,\alpha\in\mathbb N_0^m$, where $\mathbb N_0$ includes zero. With the slopes from Section~\ref{sec:geometric-input}, put
+\[
+ P_i(z)=q_i\ell_i(z)=\sum_{j=1}^n h_{ij}z_j .
+\]
+The integer $q_i$ may be signed. Multiplying column $(\xi,\alpha)$ of the full-log matrix by $\prod_i q_i^{\alpha_i}$ and row $(J,\lambda,\gamma)$ by $\prod_i q_i^{-\gamma_i}$ yields entries
+\begin{equation}
+ [t^\lambda U^\gamma]\,
+ \prod_{j=1}^n\big(\beta_j^J(1+t_j)\big)^{\xi_j}
+ \prod_{i=1}^m\big(-Jh_{i0}+U_i+P_i(\log(1+t))\big)^{\alpha_i},
+ \label{eq:integralchart}
+\end{equation}
+where the logarithm and exponential on vectors act componentwise. Write $\Delta_{\rm sc}$ for the selected determinant of \eqref{eq:integralchart}; the same scaling on the truncated chart gives exactly $\Delta_{\rm sc}$ by \cite[Lemma~6.1]{chud}. The determinant comparison at a finite prime is made \emph{after} this scaling. In particular it requires neither $p\nmid q_i$ nor a common choice of a $p$-unit coordinate. The factors clearing the remaining denominators multiply $\Delta_{\rm sc}$ to give $Z$ and have $p$-adic norm at most one. Indeed a nonzero determinant term pairs each row to a column with $\gamma\le\alpha$, so every net lcm exponent $\sum_{\mathrm{cols}}\alpha_i-\sum_{\mathrm{rows}}\gamma_i$ is nonnegative.
+
+\paragraph{Exact coefficient identity.}
+Fix an active finite prime $p$, put $x_p=(\log_p\beta_1,\ldots,\log_p\beta_n)$, and define
+\[
+ z_{p,J}(t)=Jx_p+\log(1+t),\qquad
+ E_{i,p,J}=-J\big(h_{i0}+P_i(x_p)\big).
+\]
+Then $\exp(z_{p,J,j})=\beta_j^J(1+t_j)$ and
+$-Jh_{i0}+P_i(\log(1+t))=P_i(z_{p,J})+E_{i,p,J}$.
+For $b\le\alpha$ define
+\[
+ f_{b,\xi,\alpha}(z)=\exp(\xi\cdot z)
+       \prod_i\binom{\alpha_i}{b_i} P_i(z)^{\alpha_i-b_i};
+\]
+put $f_{b,\xi,\alpha}=0$ otherwise. Expanding first in $U$ gives the row of \eqref{eq:integralchart} as
+\begin{equation}
+ \sum_{\substack{b\ge\gamma\\ w\cdot b\le H}}
+ \binom b\gamma\,\prod_i E_{i,p,J}^{\,b_i-\gamma_i}
+ [t^\lambda] f_{b,\xi,\alpha}\big(z_{p,J}(t)\big).
+ \label{eq:localscaledtranslation}
+\end{equation}
+All multi-index inequalities are componentwise, and $\binom b\gamma=\prod_i\binom{b_i}{\gamma_i}$. The scalar preceding the test row is independent of the column. For comparison, the first-coordinate correction in \cite[eqs.~(7.1)--(7.5)]{chud} takes the following form on the integral chart. Since $x_{p,1}\ne0$, put $e_i=(h_{i0}+P_i(x_p))/x_{p,1}$ and $P_i^*(z)=P_i(z)-e_i z_1$. Then $P_i^*(x_p)=-h_{i0}$ and
+\[
+ -Jh_{i0}+P_i(\log(1+t))=P_i^*(z_{p,J})+e_i\log(1+t_1).
+\]
+Equation \eqref{eq:localscaledtranslation} uses constant translation at each $J$, which avoids dividing by $x_{p,1}$.
+
+\paragraph{Gauss norms and Taylor collisions.}
+Take $s_p=p^{-2}$ and $R_p=p^{-3/2}$. They satisfy
+\[
+ |x_{p,j}|_p\le p^{-3}<s_p<R_p<p^{-1/(p-1)}
+\]
+by the common power normalization, also at $p=2$. For a power series $\sum_d c_d z^d$ in $n$ variables use the Gauss norm $\sup_d|c_d|_p R_p^{|d|}$. The bound $v_p(j!)\le j/(p-1)$ shows that $\exp(\xi\cdot z)$ has norm at most one and converges on this closed polydisc. Every $P_i$ has norm at most $R_p$ since its coefficients are integers. Thus $\|f_{b,\xi,\alpha}\|_{R_p}\le1$. On the inner polydisc $\|\log(1+t_j)\|_{s_p}\le s_p$: for $j\ge1$, $v_p(j)\le j-1$ bounds $|1/j|_p s_p^j\le s_p$. Therefore $\|z_{p,J,j}\|_{s_p}\le s_p$ for every $J$.
+
+Expand the determinant multilinearly in \eqref{eq:localscaledtranslation}. In one assignment let $N_b$ count the rows assigned $b$. In the Taylor expansion of its test determinant a nonzero term uses distinct pairs $(b,d)$, $d\in\mathbb N_0^n$, because a repeated pair gives identical coefficient rows. For distinct degrees in $\mathbb N_0^n$, ordered by total degree, the $j$th degree has size at least $j^{1/n}-1$, since at most $(x+1)^n$ degrees have size at most $x$. Summation and integration of $x^{1/n}$ give
+\[
+ \sum_{\rm rows}|d|\ \ge\ \frac{n}{n+1}\sum_b N_b^{1+1/n}-M.
+\]
+For every row, $|[t^\lambda]z_{p,J}(t)^d|_p\le s_p^{|d|-|\lambda|}$ and the Taylor coefficient of $f$ has norm at most $R_p^{-|d|}$. The Taylor sums converge because $s_p<R_p$. Since $v|\lambda|<H$ for every row, the ultrametric determinant and sum inequalities bound the logarithm of the test determinant by
+\[
+ MH\frac{\log(1/s_p)}v
+ +M\log(R_p/s_p)-c_p\sum_b N_b^{1+1/n},
+ \qquad c_p=\frac n{n+1}\log(R_p/s_p)>0 .
+\]
+
+\paragraph{Local inequality.}
+Suppose $|h_{i0}+P_i(x_p)|_p\le B_i^{-\nu_p}$. Since $w_i-1<\log B_i\le w_i$, the log norm of the scalar in \eqref{eq:localscaledtranslation} is at most
+$-\nu_p w\cdot(b-\gamma)+\nu_p H/w_{\min}$, where $w_{\min}=\min_iw_i$; the binomial and $J$ are $p$-integral. Fix $0<\eta<1$ and $\theta<A<1$ as specified in Section~\ref{sec:closing}. Write
+\[
+ D_A(H)=\#\{b\in\mathbb N_0^m:w\cdot b\le AH\},\quad
+ \bar w=\frac{\sum_{\rm rows}w\cdot\gamma}{MH},\quad
+ A_*=A(1-\eta).
+\]
+If at least $\eta M$ rows within this assignment have $w\cdot b\le AH$, then H\"older gives
+$\sum_b N_b^{1+1/n}\ge(\eta M)^{1+1/n}/D_A(H)^{1/n}$.
+Otherwise $\sum_{\rm rows}w\cdot(b-\gamma)\ge MH(A_*-\bar w)$. Hence, for every nonzero selected minor,
+\begin{equation}
+ \frac{\log|Z|_p}{MH}\le
+ \frac{\nu_p}{w_{\min}}+\frac{\log(1/s_p)}v+\frac{\log(R_p/s_p)}H
+ +\max\!\left\{-\frac{c_p\eta^{1+1/n}}H
+ \left(\frac M{D_A(H)}\right)^{1/n},\ -\nu_p(A_*-\bar w)\right\}.
+ \label{eq:localfinitebound}
+\end{equation}
+The error terms and the signs here hold for every individual $\nu_p>0$, with no lower bound on that individual rate.
+
+\section{The real place and the single height budget}
+\label{sec:realproof}
+Use the coefficients $h_{i0},\ldots,h_{in}$ of the integral chart
+\eqref{eq:integralchart}, with the fixed power normalization already
+absorbed in $h_{i0}$, and let $B_i=\max_{0\le j\le n}|h_{ij}|$.
+Write $x_{\infty,j}=\log\beta_j$,
+$P_i(z)=\sum_{j=1}^n h_{ij}z_j$ and
+$\Lambda_{i,\infty}=h_{i0}+P_i(x_\infty)$.
+All assertions of this section apply to the same selection of columns as
+\eqref{eq:localfinitebound}.
+
+\paragraph{Clearing the rational minor.}
+Write $d_j=\operatorname{den}(\beta_j)$ for the positive reduced
+denominator of a base. Take $F_0=4/\theta$, $T_i=\lceil F_0w_i/v\rceil$,
+$Q_i=\operatorname{lcm}(1,\ldots,T_i-1)$, with empty lcm equal to $1$,
+and $D(\xi)=\prod_j d_j^{(K-1)\xi_j}$ for the column with torus exponent $\xi$.
+Set
+\[
+ u_i=\sum_{\rm selected\ columns}\alpha_i-\sum_{\rm rows}\gamma_i.
+\]
+There is a nonzero determinant permutation. On every paired row and
+column of that permutation, $\gamma_i\le\alpha_i$ for all $i$ by
+coefficient extraction. Consequently $u_i\ge0$ and
+\[
+ \sum_iw_i u_i\le MH(1-\bar w).
+\]
+In the truncated chart multiply column
+$(\xi,\alpha)$ by $D(\xi)\prod_i Q_i^{\alpha_i}$ and row $(J,\lambda,\gamma)$
+by $\prod_i Q_i^{-\gamma_i}$. The entries become integers: the
+torus factors have denominator dividing $D(\xi)$, and after extracting
+$U^\gamma$ each remaining transverse factor with index $i$ occurs
+$\alpha_i-\gamma_i$ times and has denominator dividing $Q_i$.
+The resulting integer determinant is
+\begin{equation}
+ Z=\Big(\prod_{\rm selected\ columns}D(\xi)\Big)\Big(\prod_i Q_i^{u_i}\Big)\Delta_{\rm sc}\ne0.
+ \label{eq:commonclearing}
+\end{equation}
+In particular $|Z|_p\le|\Delta_{\rm sc}|_p$ for every prime. The
+elementary lcm estimate $\log Q_i\le c_{\rm lcm}(T_i-1)$ with
+$c_{\rm lcm}=4+\log4$ is the one in \cite[\S6.4]{chud}.
+Thus the logarithmic cost of these factors, divided by $MH$, is at most
+\[
+ E_{\rm ar}=\frac{(K-1)\sum_j\log d_j}{\omega}
+             +\frac{c_{\rm lcm}F_0}{v}.
+\]
+
+\paragraph{A bounded real chart.}
+Divide each $h_{ij}$ by $B_i$ in \eqref{eq:integralchart},
+including the constant coefficient, and call the resulting determinant
+$\Delta_{\rm nr}$. Entrywise this multiplies row $(J,\lambda,\gamma)$
+by $\prod_i B_i^{\gamma_i}$ and column $(\xi,\alpha)$ by
+$\prod_i B_i^{-\alpha_i}$. Since $\log B_i\le w_i$ and $u_i\ge0$,
+\begin{equation}
+ \frac{\log|Z|_\infty}{MH}\le 1-\bar w+E_{\rm ar}
+                       +\frac{\log|\Delta_{\rm nr}|}{MH}.
+ \label{eq:realbudget}
+\end{equation}
+This charges the entire projective height once. Dividing the real form by any signed coordinate of modulus $B_i$ gives precisely $|\Lambda_{i,\infty}|/B_i$ in absolute value. If this tends to zero, the largest logarithmic coefficient is also comparable to $B_i$: when $|h_{i0}|=B_i$, the triangle inequality gives $\sum_j |h_{ij} x_{\infty,j}|\ge B_i-|\Lambda_{i,\infty}|$. Scaling by $B_i$ works even when only finite places have positive rates.
+
+Put $\widehat P_i=P_i/B_i$, $z_{\infty,J}(t)=Jx_\infty+\log(1+t)$ and
+$E_{i,\infty,J}=-J\Lambda_{i,\infty}/B_i$. Then
+\[
+ -Jh_{i0}/B_i+\widehat P_i(\log(1+t))
+ =\widehat P_i(z_{\infty,J}(t))+E_{i,\infty,J}.
+\]
+Consequently the normalized real entry has exactly the expansion
+\eqref{eq:localscaledtranslation}, with $E_{i,p,J}$ replaced by
+$E_{i,\infty,J}$ and $P_i$ by $\widehat P_i$ in $f_{b,\xi,\alpha}$.
+Let $D_\infty=1+\sum_j|x_{\infty,j}|$.
+On an active real subsequence take $\nu_\infty>0$ with
+$|\Lambda_{i,\infty}|/B_i\le B_i^{-\nu_\infty}$.
+On an inactive subsequence take $\nu_\infty=0$ and use
+$|\Lambda_{i,\infty}|/B_i\le D_\infty$. In either case the row scalar is bounded by
+\[
+ \exp\!\left(-\nu_\infty w\cdot(b-\gamma)
+    +\frac{H}{w_{\min}}[\nu_\infty+\log(2KD_\infty)]\right).
+\]
+Indeed $w_i-1<\log B_i$, $\sum_i b_i\le H/w_{\min}$ and
+$\binom b\gamma\le2^{|b|}$.
+
+\paragraph{Cauchy estimates and multiple centres.}
+Take $R_\infty=4KD_\infty$. On the complex polydisc of radius
+$R_\infty$, the functions $f$ for the normalized chart satisfy
+$|\widehat P_i|\le nR_\infty$ and
+\[
+ \sup |f_{b,\xi,\alpha}|\le
+ \exp\!\left(H\left[\frac{R_\infty}{\omega}
+            +\frac{\log(2nR_\infty)}{w_{\min}}\right]\right)=:V_H .
+\]
+This follows from the exponential, binomial and degree bounds.
+All coefficients in the expansion of $f$ in
+$(z/R_\infty)^d$ are therefore at most $V_H$.
+For $|t_j|\le1/2$ the logarithmic power series gives
+$|\log(1+t_j)|\le\log2$. Thus $|z_{\infty,J,j}(t)|\le R_\infty/2$
+at all $K$ centres, even for large fixed real logarithms.
+The row test on $(z/R_\infty)^d$ consequently costs at most
+$2^{|\lambda|}2^{-|d|}$ by Cauchy's inequality.
+
+For one assignment of all $b$'s, expand each row in its normalized
+Taylor monomials. Coefficient row vectors with the same $(b,d)$
+are equal, so surviving terms satisfy the degree bound in
+Section~\ref{sec:local-jets}. Keep half of $2^{-\sum |d|}$ for the
+collision and sum the other half over every Taylor index, at a cost
+$(1-2^{-1/2})^{-nM}$. Absolute convergence justifies this expansion.
+The coefficient determinant is bounded by $M!V_H^M$.
+There are at most $(1+\lfloor H\rfloor)^{mM}$ assignments, taking
+$w_{\min}\ge1$. Together with the scalar and row-test estimates,
+the same two cases of the occupancy argument give
+\begin{align}
+ \frac{\log|Z|_\infty}{MH}
+ &\le 1-\bar w+E_{\rm ar}+E_{\rm an}+o_H(1) \nonumber\\
+ &\quad+\max\!\left\{-\frac{c_\infty\eta^{1+1/n}}H
+   \left(\frac{M}{D_A(H)}\right)^{1/n},
+           -\nu_\infty(A_*-\bar w)\right\},\label{eq:realcommonbound}\\
+ c_\infty&=\frac{n\log2}{2(n+1)},\qquad
+ E_{\rm an}=\frac{R_\infty}{\omega}+\frac{\log2}{v}
+  +\frac{\log(2nR_\infty)+\nu_\infty+\log(2KD_\infty)}{w_{\min}}.
+ \nonumber
+\end{align}
+For example, the remainder is bounded by
+$[\log M+m\log(1+\lfloor H\rfloor)
++\tfrac12\log2-n\log(1-2^{-1/2})]/H$, which tends to zero since
+the data are fixed before $H\to\infty$. For $\nu_\infty=0$ the maximum
+in \eqref{eq:realcommonbound} is zero. For $\nu_\infty>0$ the
+full normalized real rate enters the second term. In particular the
+growth of the centres contributes a term proportional to $K/\omega$,
+which is controlled independently of all selected tuples.
+
+\section{Dimension, order of choices, and the product formula}
+\label{sec:closing}
+All logarithms in rate and size estimates are natural. Take the total rate $N>n+1$ from Section~\ref{sec:tuple-selection}. The individual positive rates may be arbitrarily small. Choose rationals
+\begin{gather}
+ 0<\theta<A<\kappa<1<C,\qquad A^{n+1}<\theta^n,\quad
+ C>A/\theta,\quad C\theta<1,\quad \kappa<\min(C^{-n},C\theta),\label{eq:par}\\
+ 0<\eta<1,\qquad
+ g=N\big(A(1-\eta)-\theta\big)-(1-\theta)>0 .\label{eq:pargap}
+\end{gather}
+For existence take a rational $s$ strictly between $n/(n+1)$ and $1-1/N$, then $\theta=1-\delta$ and $A=1-s\delta$ for small positive rational $\delta$. The linear terms in $A^{n+1}-\theta^n$ give a strict negative difference, and $N(A-\theta)>1-\theta$. At $C=A/\theta$ one has $C^n A<1$ and $C\theta=A<1$. Increasing $C$ slightly gives the interval for $\kappa$. Finally take $\eta$ small. This is the volume constraint underlying \cite[Lem.~8.1]{chud}. The relation $A^{n+1}<\theta^n$ implies $(A-\theta)/(1-\theta)<1/(n+1)$ by concavity of $x^{n/(n+1)}$; hence this choice of parameters requires $N>n+1$.
+
+Fix $F_0=4/\theta$ before the dimension. For a large integer $t_0$ set
+\begin{equation}
+ m=nt_0,\quad K=\lfloor C^m\rfloor,\quad
+ \omega=\kappa^{-t_0},\quad v=2(C\theta/\kappa)^{t_0},\quad
+ \sigma=\frac1{100(m+n+3)}.\label{eq:dimvars}
+\end{equation}
+For $n\ge2$, \cite[Lems.~8.3--8.4]{chud} verifies all recursive margins for these choices. Explicitly, $K(\omega/v)^n\theta^m\le2^{-n}$. After $s'$ fibre reductions, $(\omega/v)^{n-s'}\theta^{m-s'}<2^{-(n-s')}$ since $m-s'\ge(n-s')t_0$. The one-coordinate terminal inequality is obtained in the same way with exponent $1$ and $\theta^{m-n+1}$. The remaining power of $\theta$ tends to zero. The inflation factors $(1+3\sigma)^{m+n}$ are $<2$, and $\omega/v=(C\theta)^{-t_0}/2$ eventually dominates the polynomial torus margins. Also $(1+\sigma)\theta<1$ eventually. In rank one the required inequality is simply $K(\omega/v)\theta^m\le1/2$. In every rank,
+\[
+ K/\omega\le(C^n\kappa)^{t_0}\longrightarrow0,\qquad
+ 1/v\longrightarrow0.
+\]
+
+Recall that $M$ counts all rows and $D_A(H)$ is the label count in \eqref{eq:localfinitebound}. For each fixed collection of weights the two counts have limits
+\[
+ \frac{M}{H^{m+n}}\longrightarrow\frac{K\theta^m}{(m+n)!v^n\prod_iw_i},
+ \qquad
+ \frac{D_A(H)}{H^m}\longrightarrow\frac{A^m}{m!\prod_iw_i}.
+\]
+Indeed these are Riemann sums for the coordinate simplices defined by the row and label inequalities, with boundary of volume zero. Thus, with $t_0$ fixed and $H$ tending to infinity through admissible multiples,
+\begin{equation}
+ \frac1H\left(\frac M{D_A(H)}\right)^{1/n}\longrightarrow
+ \left(\frac{K\theta^m}{v^n A^m\,(m+1)\cdots(m+n)}\right)^{1/n}
+ \ge \frac{(\kappa/A)^{t_0}}{4(m+n)}
+ \label{eq:volume-limit}
+\end{equation}
+for all sufficiently large $t_0$, because $K\ge C^m/2$. The limiting quantity is independent of the as yet unselected $w_i$.
+
+Choose $t_0$ large enough that $c_{\upsilon}\eta^{1+1/n}$ times the right side of \eqref{eq:volume-limit} exceeds $1+\max_{\upsilon}\nu_{\upsilon}$ for each active place, and that the sum of the displayed $1/v$ and $K/\omega$ errors in \eqref{eq:localfinitebound} and \eqref{eq:realcommonbound} is $<g/4$. The constants at these places depend only on the fixed bases, rates and place set. The inactive real bound is used even if infinity is absent from the approximation problem. With $K$ now fixed, prescribe a common lower bound on $w_{\min}$ making all $1/w_{\min}$ errors sum to $<g/4$. Select tuples exceeding the successive interpolation thresholds as in Section~\ref{sec:tuple-selection}. This fixes the modulus $R$, the centres and all weights. Let $H$ increase through sufficiently large multiples of $R$, taking a nonzero minor separately at each $H$. All remaining errors sum to $<g/4$ eventually. There is no rate choice or increase of dimension after selection.
+
+The row bound gives $0\le\bar w<\theta$, and $\theta<A_*<1$. Thus at each active place the collision branch of the maximum is eventually at most $-\nu_{\upsilon}(A_*-\bar w)$. We may discard every inactive finite prime because $Z$ is a nonzero integer. Here $S_+$ denotes the set of finite primes with a retained positive approximation rate. The ordinary absolute value must always be included, and carries the height budget exactly once. Combining the estimates gives
+\begin{align*}
+ 0&\le\frac{\log(|Z|_\infty\prod_{p\in S_+}|Z|_p)}{MH}\\
+  &\le 1-\bar w-N(A_*-\bar w)+3g/4\le -g/4 .
+\end{align*}
+The first inequality also follows directly by removing the factors at $S_+$ from the ordinary prime factorization of $|Z|$. The last uses $N>1$, $\bar w\le\theta$ and \eqref{eq:pargap}.
+
+\paragraph{Tier 1.}
+First fix a single prime $p$ and omit infinity from the approximation factors. The rate there is $\nu_\infty=0$. Rank one uses Corollary~4, with no hyperplane exclusions. In rank $n\ge2$ the reduction of Section~\ref{sec:tuple-selection} uses only the already established one-prime bound in rank $n-1$. The preceding contradiction proves the asserted upper exponent in every rank. The nonvanishing and pigeonhole arguments give the other assertions of Theorem~\ref{thm:finite}.
+
+\paragraph{Tier 2.}
+Now fix $S$ and keep the real factor. Start again at rank one. For the passage to rank $n$, apply the lower-rank product bound with this very same $S$ and the real place. The contradiction just proved applies for every possible set of active places, including an inactive real place or an empty $S$. This proves Theorem~\ref{thm:adelic}.
+
+\section{The real specialization and the ratio bound}
+Write $B=B(h)$. For $S=\varnothing$, the adelic inequality implies
+$|\Lambda_\infty(h)|>B^{-n-\varepsilon}$, including the case
+$|\Lambda_\infty(h)|\ge B$. This is \cite[Theorem~1.1]{chud}. In rank one let $y=u/b=-h_0/h_1$ for
+a primitive tuple with $h_1\ne0$, written in lowest terms with $b>0$.
+Write $X=\log |a_1|$, $x_p=\log_p a_1$, and
+$C_X=2\max(1,|X|)$. At each $p$ one has
+\[
+ |\Lambda_p(h)|_p=\min(1,|x_p-y|_p).
+\]
+Indeed $p\nmid b$ gives this directly, while $p\mid b$ forces $p\nmid u$
+and the linear form is a unit. The real factors satisfy
+\[
+ C_X^{-1}\min(1,|X-y|)
+ \ \le\ \min(1,(b/B)|X-y|)\ \le\ \min(1,|X-y|).
+\]
+For $|y|\le C_X$ one has $b/B\ge1/C_X$. For $|y|>C_X$ one has
+$b/B=1/|y|$ and $|X-y|/|y|\ge1/2$. Consequently the normalized
+rank-one statement and the single-logarithm product estimate of
+\cite[Theorem~2]{single} give one another, by absorbing fixed constants
+in the exponent margin. The normalized factor is $\min(1,(b/B)|X-y|)$.
+The separate denominator factor in \cite[Theorem~3]{single} yields
+$(b/B)\min(1,|X-y|)$, which can be smaller by an unbounded factor
+when $|y|\to\infty$.
+
+\paragraph{Two-logarithm quotient.}
+For multiplicatively independent absolute bases in rank two set
+$\mathcal R_\infty=\log|a_1|/\log|a_2|$ and
+$\mathcal R_p=\log_p(a_1)/\log_p(a_2)$.
+The denominators are nonzero and each quotient is irrational by the
+homogeneous nonvanishing just proved. For reduced $u/b$, $b>0$, take
+$h=(0,b,-u)$ and $B=\max(b,|u|)$. At every place $\upsilon$ the form is
+$b\mathcal L_{\upsilon,2}(\mathcal R_{\upsilon}-u/b)$, with $\mathcal L_{\upsilon,2}$ the original logarithm of the second
+base. At each finite place its absolute value is at most
+$\min(1,|\mathcal R_p-u/b|_p)$ because $b\mathcal L_{p,2}$ and the form itself
+are $p$-integral. At infinity,
+\[
+ \min(1,|\Lambda_\infty(h)|/B)
+ \ \le\ \max(1,|\log|a_2||)\min(1,|\mathcal R_\infty-u/b|).
+\]
+Apply the rank-two estimate with $\varepsilon/2$ and absorb this fixed
+constant. It follows that
+\[
+ \min(1,|\mathcal R_\infty-u/b|)\prod_{p\in S}\min(1,|\mathcal R_p-u/b|_p)
+ > B^{-3-\varepsilon}
+\]
+for all sufficiently large $B$. Keeping just a single finite factor
+gives $\mu_p(\mathcal R_p)\le3$, where $\mu_p$ uses reduced projective
+height $\max(b,|u|)$. Every irrational $p$-adic number has $\mu_p\ge2$ by
+Dirichlet's pigeonhole argument, so $2\le\mu_p(\mathcal R_p)\le3$. The real quotient case occurs in
+\cite[Theorem~11.1]{chudone}. The exponent is independent of $p$; the
+height threshold may depend on the bases, the places, and $\varepsilon$.
+
+\section{Divisibility of the logarithm coefficients}
+\label{sec:blockrefinement}
+For a tuple with $(h_1,\ldots,h_n)\ne0$ set
+$B_{\log}(h)=\max_{1\le j\le n}|h_j|$ and $G_{\log}(h)=\gcd(h_1,\ldots,h_n)>0$.
+At every finite prime $\ell$ one has $|G_{\log}(h)|_\ell=\max_{1\le j\le n}|h_j|_\ell$.
+
+\begin{theorem}[Coefficient divisibility]\label{thm:blockdiv}
+Under the hypotheses of the adelic theorem, let $\mathcal D$ be any finite
+set of primes. For each $\varepsilon>0$ and all sufficiently large
+$B=B(h)$ with nonzero logarithm coefficient vector,
+\[
+ \frac{B_{\log}(h)}B\min(1,|\Lambda_\infty(h)|/B)
+ \prod_{p\in S}|\Lambda_p(h)|_p\prod_{\ell\in\mathcal D}|G_{\log}(h)|_\ell
+ > B^{-(n+1)-\varepsilon}.
+\]
+\end{theorem}
+\noindent\emph{Interpolation input.} The same nonzero minor used above
+comes from \cite[Thm.~1.4]{chud} in rank at least two and
+\cite[Cor.~4]{ljz} in rank one. According to \cite[Appendix~A]{chud}, the higher-rank interpolation theorem is formalized in Lean~4. The coefficient factors are proved below.
+No unit hypothesis is needed at the additional primes outside $S$.
+
+\paragraph{Selection with additional rates.}
+The changes under the fixed power normalization are bounded by fixed
+factors. Passing from $h$ to $h'=h/g_{\rm red}$ with $g_{\rm red}$ its positive common
+divisor leaves the two real factors invariant, and the product for $h$
+is at least $g_{\rm red}^{-2}$ times the product for $h'$. Since the exponent of
+a violation exceeds $2$, the primitive reduction in
+Section~\ref{sec:tuple-selection} applies. On a proper rational slope
+hyperplane use the previously proved adelic theorem in rank $n-1$ and
+\[
+ \frac{B_{\log}(h)}{B}\prod_{\ell\in\mathcal D}|G_{\log}(h)|_\ell
+ \ \ge\ \frac{B_{\log}(h)}{B G_{\log}(h)}\ \ge\ B^{-1}.
+\]
+The new height is comparable to $B$. A violating sequence of exponent $\tau>n+1$ would give the core product $\ll (B')^{-(\tau-1)}$ on the reduced tuples, with $\tau-1>n$, contradicting Theorem~\ref{thm:adelic} in rank $n-1$. In fact the
+gcd is preserved exactly by writing the logarithmic vector in a
+lattice basis of the hyperplane: division of that vector by any common
+integer divisor leaves a member of its saturated lattice. Its largest
+coordinate in either basis changes by at most fixed factors.
+Rank one has no slope hyperplanes.
+
+Extract strictly smaller positive rates as before, now including a
+rate $\delta_\ell$ for each $|G_{\log}(h)|_\ell$ and a rate $\delta_\infty$ for
+$B_{\log}(h)/B$. The sum $N$ of all retained rates exceeds $n+1$.
+At $\ell\in S\cap\mathcal D$, positive $\delta_\ell$ forces all logarithmic
+coefficients to be multiples of $\ell$ and hence the constant coefficient
+to be a unit by primitivity. Thus the approximation factor there is
+$1$. Likewise, if $B_{\log}(h)/B\to0$, then eventually $|h_0|=B$ and
+$|\Lambda_\infty|/B\to1$. At most one rate is positive at each place.
+
+\paragraph{An integer factorization.}
+Use the selected matrix whose determinant is exactly $Z$ in
+\eqref{eq:commonclearing}. In the notation there put $g_i=G_{\log}(h^{(i)})$,
+$S_i(t)=Q_i\sum_j h_{ij}G_i(t_j)$ and $c_i(J)=-JQ_i h_{i0}$.
+Then $S_i(t)/g_i\in\mathbb Z[t_1,\ldots,t_n]$.
+Write $a_j'/d_j=\beta_j$ in lowest terms and
+$A_J(\xi)=\prod_j(a_j')^{J\xi_j}d_j^{(K-1-J)\xi_j}$.
+Use labels $\iota=(J',\zeta,b)$ with $0\le J'<K$,
+$|\zeta|\le H/\omega$ and $w\cdot b\le H$. The integer matrix
+factors as $\mathcal C\mathcal V$, where the nonzero entries are given by
+\begin{align*}
+ \mathcal C_{(J,\lambda,\gamma),\iota}
+ &=\mathbf1_{J=J'}\binom b\gamma
+ [t^{\lambda-\zeta}]\prod_i S_i(t)^{b_i-\gamma_i},\\
+ \mathcal V_{\iota,(\xi,\alpha)}
+ &= A_{J'}(\xi)\binom{\xi}{\zeta}\binom\alpha b
+                 \prod_i c_i(J')^{\alpha_i-b_i}.
+\end{align*}
+Set entries to zero for ineligible indices, in particular unless
+$\gamma\le b$, $\zeta\le\lambda$ in the first matrix, and
+$b\le\alpha$, $\zeta\le\xi$ in the second. The identity follows by
+expanding the torus binomial and each $(c_i(J)+S_i(t))^{\alpha_i-\gamma_i}$
+and using $\binom\alpha\gamma\binom{\alpha-\gamma}{b-\gamma}
+=\binom b\gamma\binom\alpha b$. The integer
+$\prod_i g_i^{b_i-\gamma_i}$ divides each eligible coefficient entry.
+
+A nonzero term in the row expansion of $\det(\mathcal C\mathcal V)$
+chooses distinct labels, since identical labels repeat a row of
+$\mathcal V$. At most
+$K(1+\lfloor H/\omega\rfloor)^nD_A(H)$ labels have $w\cdot b\le AH$.
+By the two simplex counts, the upper limit of this number divided by
+$M$ is at most
+\[
+ \frac{(m+n)!}{m!}(v/\omega)^n(A/\theta)^m
+ \le 2^n(m+n)^n(CA)^m .
+\]
+Here $m=nt_0$, $v/\omega=2(C\theta)^{t_0}$ and $CA<1$ follows from
+$A<\kappa<C^{-n}$ in \eqref{eq:par}. Increase $t_0$ in the earlier parameter choice
+until this ratio is below $\eta$, then take $H$ large. In every
+surviving term,
+$\sum_{\rm rows}w\cdot(b-\gamma)\ge MH(A_*-\bar w)$.
+At a prime $\ell$ with $|g_i|_\ell\le B_i^{-\delta_\ell}$, integrality and
+$w_i-1<\log B_i$ now give
+\[
+ \frac{\log |Z|_\ell}{MH}\le
+ -\delta_\ell(A_*-\bar w)+\frac{\delta_\ell}{w_{\min}}.
+\]
+
+\paragraph{The real coefficient factor.}
+When $\delta_\infty>0$ use the same label expansion on
+$\Delta_{\rm nr}$ of \eqref{eq:realbudget}.
+In the factorization replace $A_J(\xi),c_i(J),S_i(t)$ by
+$\widehat A_J(\xi)=\prod_j\beta_j^{J\xi_j}$,
+$\widehat c_i(J)=-Jh_{i0}/B_i$ and
+$\widehat S_i(t)=\sum_j(h_{ij}/B_i)G_i(t_j)$ respectively. This uses the
+clearance factors already charged in \eqref{eq:realbudget}.
+On $|t_j|\le1/2$, one has
+$|\widehat S_i(t)|\le D_n B_{\log}(h^{(i)})/B_i$ with $D_n=\max(1,n\log2)$.
+Cauchy's inequality costs at most $2^{|\lambda|}$ per row.
+The scalar binomial is at most $2^{H/w_{\min}}$ and the remaining
+vector entries are bounded by
+\[
+ \exp\!\left(H\frac{K\max_j|x_{\infty,j}|+\log2}{\omega}\right)
+ (2K)^{H/w_{\min}}.
+\]
+Indeed $\binom{\xi}{\zeta}\le2^{|\xi|}$ and $|\widehat c_i(J)|\le K$.
+The number of labels and $M$ are polynomial in $H$ for the fixed
+data, so the row expansion and the determinants of the vector rows
+add $o_H(1)$ after division by $MH$. For
+$B_{\log}(h^{(i)})/B_i\le B_i^{-\delta_\infty}$, the distinct-label bound yields
+\begin{align*}
+ \frac{\log|Z|_\infty}{MH}
+ &\le 1-\bar w-\delta_\infty(A_*-\bar w)+E_{\rm ar}+o_H(1)\\
+ &\quad+\frac{K\max_j|x_{\infty,j}|+\log2}{\omega}
+       +\frac{\log2}{v}
+       +\frac{\delta_\infty+\log(4KD_n)}{w_{\min}} .
+\end{align*}
+If $\delta_\infty=0$, use \eqref{eq:realcommonbound}.
+The errors here vanish in the same order as in the core proof.
+Sum these estimates and the estimates for active approximation places
+in the integer product formula. The leading expression is
+$1-\bar w-N(A_*-\bar w)$, giving the same strict contradiction.
+This proves Theorem~\ref{thm:blockdiv}.
+
+For a primitive rank-one tuple $( -u,b)$ this gives the finite
+denominator factors $\prod_{\ell\in\mathcal D}|b|_\ell$.
+The real factor in the theorem is $(b/B)\min(1,(b/B)|X-u/b|)$,
+with $X=\log |a_1|$. By the fixed-factor comparison for rank one,
+this is comparable to $(b/B)\min(1,|X-u/b|)$. The finite-place
+approximation factors agree exactly. This recovers the projective
+denominator theorem of \cite[Thm.~3]{single}. In the homogeneous
+rank-two quotient application coprimality gives $G_{\log}(h)=1$ and
+$B_{\log}(h)=B$, so this refinement gives the displayed quotient bound
+without an additional individual denominator factor.
+
+\section{Exact computations}
+The companion file \texttt{verify\_adelic\_n\_logs.py} runs with Python~3.9 or later and SymPy. For $n=2,3$, set $N=n+1+1/100$, $\delta=1/10^4$ and
+\[
+ s=\tfrac12\big(n/(n+1)+1-1/N\big),\quad
+ \theta=1-\delta,\quad A=1-s\delta,\quad C=A/\theta+10^{-10},
+\]
+\[
+ \kappa=\tfrac12(A+\min(C^{-n},C\theta)),\qquad
+ \eta=\frac{N(A-\theta)-(1-\theta)}{2NA}.
+\]
+The gaps in \eqref{eq:pargap} are respectively $1/12{,}000{,}000$ and $1/16{,}000{,}000$. For $S=\{2,3\}$ use the first $n$ bases of $(5,7,11)$ and normalization power $18$. The script verifies the recursive rank margins, dimension and collision bounds at $t_0=10^{24}$ by positive partial binomial sums, without constructing $C^m$. The analytic lower bound $w_{\min}\ge10^{52}$ works in these examples. For rank two set $e_{\rm sep}=504000000000000000000000754$, and for rank three set $e_{\rm sep}=762000000000000000000001013$. A symbolic separated family of weights is given by $w_i=D^{\,2^{i-1}}$ with $D=2^{e_{\rm sep}}$. Indeed if $i$ is the largest differing additive index in the separation test of \cite[Def.~4.1]{chud}, cancellation gives an upper bound $\theta^{-m}\max(1,v)^n\prod_{j<i}w_j/w_i$ for the target/source ratio. The separation constant of \cite[Def.~4.2]{chud} is $c_k^{+}$, which \cite{chud} equates with the constant $2P^P(1+P/\sigma)^P$, $P=m+k+2$, of the same definition. The script checks that $D$ exceeds this prefactor times that constant and the required weight floor. These are numerical interpolation data. In the proof the actual $w_i$ come from the successive heights of a hypothetical violating sequence.
+
+For the original, unpowered bases, exact logarithmic residues give
+\[
+ v_2(40+35\log_2 3+\log_2 5)=19.
+\]
+A single tuple gives a simultaneous three-logarithm example. Put $F_p=-24+29\log_p 5+20\log_p 7+\log_p 11$. Then $F_2\equiv512\bmod 1024$ and $F_3\equiv2187\bmod 6561$, so $v_2(F_2)=9$ and $v_3(F_3)=7$. The log routine sums $\log(1+y)$ for a principal unit, reducing the terms exactly modulo $p^{\varrho}$ and dividing by the auxiliary exponent. For $j\ge2\varrho$ the omitted terms have valuation at least $j-v_p(j)\ge j/2\ge\varrho$. The symbolic checks cover the source's first-coordinate translation and mixed Taylor coefficients of \eqref{eq:localscaledtranslation}, before and after real height normalization.
+
+\paragraph{Points put to the independent audit.}
+The audit was asked to check three points; its record, \texttt{AUDIT.md} in the release repository, reports on each.
+First, the selected-minor identity across the full, truncated and integer-scaled charts in \eqref{eq:integralchart} and \eqref{eq:commonclearing}, including a pivot divisible by an active prime.
+Second, the weight thresholds under hyperplane restriction and the uniform collision estimate \eqref{eq:volume-limit} when several individually subcritical rates make up $N$.
+Third, the distinct-label factorization in Section~\ref{sec:blockrefinement} at a prime occurring in both sets, and the passage from the coefficient gcd to the ratio specialization.
+
+\begin{thebibliography}{10}
+\bibitem{chud} G.\,V. Chudnovsky, \emph{Linear forms in logarithms of rational numbers: an ineffective measure with the best possible exponent}, 23 November 2026. \href{https://arxiv.org/html/2611.30820v1}{\mbox{arXiv:2611.30820v1}}. \href{https://doi.org/10.48550/arXiv.2611.30820}{DOI}.
+\bibitem{ljz} J. Liu, K. Jiang, P. Zhang, \emph{Irrationality exponents of logarithms of positive rational numbers}, revised 5 November 2026. \href{https://arxiv.org/html/2610.10192v3}{\mbox{arXiv:2610.10192v3}}. \href{https://doi.org/10.48550/arXiv.2610.10192}{DOI}.
+\bibitem{chudone} G.\,V. Chudnovsky, \emph{Irrationality exponents of logarithmic numbers: Values, quotients, and graded approximation}, 20 October 2026. \href{https://arxiv.org/html/2610.28079v1}{\mbox{arXiv:2610.28079v1}}. \href{https://doi.org/10.48550/arXiv.2610.28079}{DOI}.
+\bibitem{partii} G.\,V. Chudnovsky, D.\,V. Chudnovsky, \emph{Linear forms in logarithms of algebraic numbers and the rank of conjugate tuples}, 28 November 2026. \href{https://arxiv.org/abs/2611.39117v1}{\mbox{arXiv:2611.39117v1}}. \href{https://doi.org/10.48550/arXiv.2611.39117}{DOI}.
+\bibitem{mahler} K. Mahler, \emph{Ein Beweis der Transzendenz der $P$-adischen Exponentialfunktion}, J. Reine Angew. Math. \textbf{169} (1933), 61--66. \href{https://doi.org/10.1515/crll.1933.169.61}{doi:10.1515/crll.1933.169.61}. See also \emph{Über transzendente $P$-adische Zahlen}, Compositio Math. \textbf{2} (1935), 259--275, and \emph{A correction}, ibid. \textbf{8} (1951), 112. \href{https://www.numdam.org/item/CM_1935__2__259_0/}{1935 article}; \href{https://www.numdam.org/item/CM_1951__8__112_0/}{correction}.
+\bibitem{single} GPT-6.2 Astra (OpenAI), \emph{The irrationality exponent of a $p$-adic logarithm}, version~3, 6~\mbox{December} 2026. Companion research manuscript, Theorems~1--3. \href{https://aixiv.online/abs/2612.02326}{\mbox{aiXiv:2612.02326}}. Source and audit record: \href{https://github.com/jamescwoods/padic-logarithm-exponent}{\mbox{\nolinkurl{github.com/jamescwoods/padic-logarithm-exponent}}}.
+\bibitem{yu} K. Yu, \emph{$p$-adic logarithmic forms and group varieties III}, Forum Math. \textbf{19} (2007), no.~2, 187--280. \href{https://doi.org/10.1515/FORUM.2007.009}{doi:10.1515/FORUM.2007.009}.
+\bibitem{gaudron} \'E. Gaudron, \emph{Minorations simultan\'ees de formes lin\'eaires de logarithmes de nombres alg\'ebriques}, Bull. Soc. Math. France \textbf{142} (2014), no.~1, 1--62. \href{https://doi.org/10.24033/bsmf.2658}{doi:10.24033/bsmf.2658}. \href{https://arxiv.org/abs/1004.3652}{\mbox{arXiv:1004.3652}}.
+\bibitem{vx} K. V\"a\"an\"anen, Xu Guangshan, \emph{On linear forms of $G$-functions}, Acta Arith. \textbf{50} (1988), no.~3, 251--263. \href{https://doi.org/10.4064/aa-50-3-251-263}{doi:10.4064/aa-50-3-251-263}.
+\bibitem{ps} N. Paloj\"arvi, L. Sepp\"al\"a, \emph{A $p$-adic lower bound for a linear form in logarithms}, Int. J. Number Theory \textbf{19} (2023), no.~2, 261--291. \href{https://doi.org/10.1142/S1793042123500136}{doi:10.1142/S1793042123500136}. \href{https://arxiv.org/abs/2107.00971}{\mbox{arXiv:2107.00971v2}}.
+\end{thebibliography}
+\end{document}

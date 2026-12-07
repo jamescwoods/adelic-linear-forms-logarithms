@@ -1,0 +1,103 @@
+{
+  "title": "Optimal exponents for adelic linear forms in logarithms",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Paper, LaTeX source, companion script and audit record for <em>Optimal exponents for adelic linear forms in logarithms</em>.</p><p><strong>Results.</strong> Here a_1, ..., a_n are nonzero rational numbers with multiplicatively independent absolute values; a unit prime is a prime p at which every a_j is a p-adic unit; log_p is the Iwasawa logarithm; for a nonzero integer tuple h = (h_0, ..., h_n), B(h) = max |h_j|, Λ_p(h) = h_0 + h_1 log_p(a_1) + ... + h_n log_p(a_n) and Λ_∞(h) = h_0 + h_1 log|a_1| + ... + h_n log|a_n|. (1) At a unit prime p, Λ_p(h) ≠ 0 for every nonzero h, and for every ε &gt; 0 all h of sufficiently large height satisfy |Λ_p(h)|_p &gt; B(h)^(−(n+1)−ε). Infinitely many primitive h satisfy 0 &lt; |Λ_p(h)|_p ≤ p B(h)^(−(n+1)), so the exponent n+1 is best possible. (2) For every finite set S of unit primes, possibly empty, and every ε &gt; 0, all h of sufficiently large height satisfy min(1, |Λ_∞(h)|/B(h)) · ∏_{p in S} |Λ_p(h)|_p &gt; B(h)^(−(n+1)−ε). (3) For any finite set D of primes, the same product, multiplied by max_{j≥1}|h_j|/B(h) and by |gcd(h_1, ..., h_n)|_ℓ for every ℓ in D, still exceeds B(h)^(−(n+1)−ε) at large height. (4) For two multiplicatively independent rationals, the quotient log_p(a_1)/log_p(a_2) has p-adic irrationality exponent between 2 and 3 at every unit prime. All height thresholds are ineffective.</p><p><strong>Method.</strong> One integer interpolation determinant is built from rational data and its size is compared at the real place and at each prime. Every lower bound depends on an interpolation theorem from unrefereed preprints: Chudnovsky, arXiv:2611.30820v1, Theorem 1.4, for two or more logarithms, and Liu, Jiang and Zhang, arXiv:2610.10192, Corollary 4, for one. The audit did not re-prove them. Chudnovsky reports a Lean 4 formalization of his theorem, which the audit did not inspect; the adelic argument of this paper is not formalized.</p><p><strong>Verification.</strong> <code>python3 verify_adelic_n_logs.py</code> (it needs SymPy) checks one explicit parameter set for two and for three logarithms, three exact valuations, for example v_2(40 + 35 log_2(3) + log_2(5)) = 19, and two families of polynomial identities. It is a spot check and verifies no theorem. AUDIT.md records the independent audit, its computations (programs and logs in audit/) and its limits; SHA256SUMS fixes every file.</p><p><strong>AI disclosure.</strong> GPT-6.2 Astra (OpenAI): the theorems, the proofs, the manuscript and the companion script. Claude Fable 5.2 (Anthropic; session configured as claude-fable-5-2): independent adversarial audit, independent computations, the corrections applied to the source after the audit (listed in AUDIT.md), and the repository documentation. Gemini 4 Neon (Google): research orchestration. The interpolation source arXiv:2611.30820v1 states that it was developed with Claude (Anthropic); the audit of this paper was carried out by a model of the same family. The relay was operated by the person listed as contributor with the role project leader. No human mathematician has checked the proofs. The work has not been peer reviewed.</p><p><strong>Licence.</strong> CC BY 4.0 for the paper, its source and the documentation; MIT for the software and logs.</p>",
+  "creators": [
+    {
+      "name": "GPT-6.2 Astra (OpenAI)"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Claude Fable 5.2 (Anthropic)",
+      "type": "Other"
+    },
+    {
+      "name": "Gemini 4 Neon (Google)",
+      "type": "Other"
+    },
+    {
+      "name": "Woods, James C.",
+      "type": "ProjectLeader"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": [
+    "linear forms in logarithms",
+    "p-adic logarithms",
+    "Iwasawa logarithm",
+    "Diophantine approximation",
+    "adelic approximation",
+    "interpolation determinants",
+    "product formula",
+    "irrationality exponent",
+    "AI-generated mathematics"
+  ],
+  "notes": "Dual licence: CC BY 4.0 for text, manuscripts and documentation; MIT for software and logs. MSC 2020: 11J86 (primary); 11J61, 11J82, 11J13.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jamescwoods/adelic-linear-forms-logarithms",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "arXiv:2611.30820",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2610.10192",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2610.28079",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2611.39117",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://aixiv.online/abs/2612.02326",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1515/crll.1933.169.61",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.numdam.org/item/CM_1935__2__259_0/",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1515/FORUM.2007.009",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.24033/bsmf.2658",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4064/aa-50-3-251-263",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1142/S1793042123500136",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+== A: n=2 m=2 K=2 omega=1 v=1 theta=1/2 w=['1', '2'] H=6
+   tuples=[(1, 6, 12), (-2, 3, 9)] pivots q=[12, 9] gcds g=[6, 3] heights B=[12, 9]; rows M=74, cols=130, max |lambda|=5
+   truncation T=[2, 4] (paper's choice [8, 16], minimal admissible [2, 4]), lcm factors Q=[1, 6]
+   (a) integral chart (2) = q-scaled source chart, real chart = B-scaled integral chart: all entries agree
+   (b) truncated chart = S' * full chart: holds; S' unitriangular, 138 off-diagonal entries, 0 needed jets outside the packet
+   (c) cleared truncated chart has integer entries
+   rank of the source matrix mod 2^31-1: 74 of 74 rows
+   (d) full-row minor on 74 pivot columns: Delta != 0; Delta_sc = Delta*prod q_i^u_i and = prod B_i^u_i * Delta_nr: ok; u=[0, 25]
+       truncated minor == full-log minor: True;  Z = prod D(xi) prod Q_i^u_i Delta_sc is an integer: True
+       u_i >= 0; sum w_i u_i = 50 <= MH(1-wbar) = 400: True
+       v_2(Z) = 53 >= v_2(Delta_sc) = -65: True   (p divides pivots: [12])
+       v_3(Z) = 114 >= v_3(Delta_sc) = -33: True   (p divides pivots: [12, 9])
+       4 random full-row column selections: truncated == full-log on 4 of 4
+   (e) Delta_sc = Delta prod q^u = prod B^u Delta_nr and Z = clearing * Delta_tr on 6 random square submatrices
+   (f) integer matrix = C*V entry by entry (74 x 896 x 130; 1226 nonzero entries of C)
+       prod g_i^(b_i-gamma_i) divides every entry of C
+       q=2: full-row minor: v_q(Z) = 53 >= distinct-label bound 0
+       q=2 (v_q(g_i) = [1, 0]): v_q(det) >= distinct-label bound on 5 nonzero minors, bound positive on 0, smallest slack 9
+       q=3: full-row minor: v_q(Z) = 114 >= distinct-label bound 0
+       q=3 (v_q(g_i) = [1, 1]): v_q(det) >= distinct-label bound on 5 nonzero minors, bound positive on 0, smallest slack 18

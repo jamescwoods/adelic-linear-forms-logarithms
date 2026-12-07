@@ -1,0 +1,20 @@
+== C: n=3 m=3 K=2 omega=1 v=1 theta=1/2 w=['1', '2', '2'] H=4
+   tuples=[(1, 6, 3, 12), (-2, 3, 12, 9), (5, 9, -6, 6)] pivots q=[12, 9, 6] gcds g=[3, 3, 3] heights B=[12, 12, 9]; rows M=48, cols=103, max |lambda|=3
+   truncation T=[2, 4, 4] (paper's choice [8, 16, 16], minimal admissible [2, 4, 4]), lcm factors Q=[1, 6, 6]
+   (a) integral chart (2) = q-scaled source chart, real chart = B-scaled integral chart: all entries agree
+   (b) truncated chart = S' * full chart: holds; S' unitriangular, 30 off-diagonal entries, 0 needed jets outside the packet
+   (c) cleared truncated chart has integer entries
+   rank of the source matrix mod 2^31-1: 48 of 48 rows
+   (d) full-row minor on 48 pivot columns: Delta != 0; Delta_sc = Delta*prod q_i^u_i and = prod B_i^u_i * Delta_nr: ok; u=[0, 0, 10]
+       truncated minor == full-log minor: True;  Z = prod D(xi) prod Q_i^u_i Delta_sc is an integer: True
+       u_i >= 0; sum w_i u_i = 20 <= MH(1-wbar) = 184: True
+       v_2(Z) = 25 >= v_2(Delta_sc) = -17: True   (p divides pivots: [12, 6])
+       v_3(Z) = 39 >= v_3(Delta_sc) = -3: True   (p divides pivots: [12, 9, 6])
+       4 random full-row column selections: truncated == full-log on 4 of 4
+   (e) Delta_sc = Delta prod q^u = prod B^u Delta_nr and Z = clearing * Delta_tr on 6 random square submatrices
+   (f) integer matrix = C*V entry by entry (48 x 980 x 103; 742 nonzero entries of C)
+       prod g_i^(b_i-gamma_i) divides every entry of C
+       q=2: full-row minor: v_q(Z) = 25 >= distinct-label bound 0
+       q=2 (v_q(g_i) = [0, 0, 0]): v_q(det) >= distinct-label bound on 4 nonzero minors, bound positive on 0, smallest slack 7
+       q=3: full-row minor: v_q(Z) = 39 >= distinct-label bound 0
+       q=3 (v_q(g_i) = [1, 1, 1]): v_q(det) >= distinct-label bound on 4 nonzero minors, bound positive on 0, smallest slack 10
